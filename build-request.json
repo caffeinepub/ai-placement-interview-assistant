@@ -1,0 +1,198 @@
+{
+  "kind": "build_request",
+  "title": "AI-Powered Technical Placement Interview Assistant",
+  "projectName": "InterviewAce",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a Motoko backend actor that stores and manages interview sessions, including: session metadata (domain, mode, difficulty, company style, timestamp), Q&A history (question text, candidate answer, per-question scores), and final performance reports (technical scores, communication scores, cheating suspicion level, strengths, improvement areas, recommended topics, improvement roadmap). Expose query and update functions for creating sessions, appending Q&A entries, saving reports, and retrieving session history by candidate.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Motoko canister on ICP for storing interview sessions, Q&A history, and result reports"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new interview session can be created with domain, mode, difficulty, and optional company style fields",
+        "Q&A entries (question, answer, scores) can be appended to an existing session",
+        "A final performance report can be saved against a session",
+        "Past sessions and their reports can be retrieved",
+        "All data persists across canister upgrades using stable storage"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build an onboarding/setup screen where the candidate selects: Interview Domain (DSA, Web Dev — Frontend/Backend/Fullstack, AI/ML, Cloud Computing, Cybersecurity, DevOps, Database Systems, Mobile Development), Interview Mode (Resume-Based, Coding Interview, Behavioral/HR), and optionally a Company Style (Google, Amazon, Microsoft, Meta, or None). Provide a resume text-paste field for Resume-Based mode to extract skills, projects, and experience for question generation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Domain-specific technical interview support",
+          "Multiple interview modes: Resume-Based, Coding Interview, Behavioral/HR",
+          "Company-specific interview mode (Google, Amazon, Microsoft, Meta style)",
+          "Resume upload and parsing to generate project/skill-specific deep questions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 8 technical domains are selectable",
+        "All 3 interview modes are selectable",
+        "Company style selector (Google, Amazon, Microsoft, Meta, None) is available",
+        "Resume text-paste field appears when Resume-Based mode is selected",
+        "User cannot proceed without selecting domain and mode",
+        "Selections are passed to the interview session on start"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement an adaptive interview Q&A flow screen. Display one question at a time with a text area for the candidate's answer. After each answer submission, show a brief acknowledgment and present the next question. Questions must progressively increase in difficulty. The adaptive difficulty engine must: increase difficulty when the candidate scores well (>7/10), maintain level on average performance (4–7/10), and simplify/probe fundamentals on poor performance (<4/10). Support follow-up questions to test depth. Do not reveal evaluation criteria, scores, or hints during the interview unless the candidate explicitly requests a hint.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Adaptive difficulty engine — adjusts question difficulty based on candidate performance",
+          "Ask progressively difficult questions",
+          "Ask follow-up questions to test depth",
+          "Do not reveal answers",
+          "Do not give hints unless user requests help"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Questions are displayed one at a time with a text area for answers",
+        "Submitting an answer advances to the next question",
+        "Difficulty level indicator is visible (Easy / Medium / Hard)",
+        "A 'Request Hint' button is available but hints are not shown proactively",
+        "The interview ends after a configurable number of questions (e.g., 8–12) or when the candidate clicks 'End Interview'",
+        "All Q&A pairs are saved to the backend session in real time"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a coding interview sub-mode within the Q&A flow. When the selected mode is 'Coding Interview', display coding problems with: a full problem statement, input/output examples, constraints, and expected time/space complexity hints (shown after submission). Provide a multi-line code editor (plain textarea is acceptable) for the candidate to write their solution. Evaluate the submitted code response for: correctness, optimization approach, edge case handling, code readability, and explanation quality.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Coding interview mode with problem statements, constraints, complexity evaluation, and code quality scoring"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Coding problems display a problem statement, constraints, and I/O examples",
+        "A code editor area is shown in coding mode",
+        "Expected complexity is revealed only after the candidate submits their answer",
+        "Coding submissions are scored on correctness, optimization, edge cases, readability, and explanation",
+        "Coding scores are stored per question in the backend"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a passive behavioral/cheating monitoring panel visible during the interview. Track and display: tab-switch count (using browser visibility API), time elapsed, and a basic focus score. Simulate or accept inputs for eye-movement anomalies and face detection count as manual flags or mock signals. Compute a Cheating Suspicion Score (Low / Moderate / High) based on tab switches (>3 = Moderate, >6 = High) and other anomaly signals. Store all behavioral observations in the session report. Display observations factually and neutrally — never accuse directly.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Facial/behavioral cheating detection using eye movement, tab switching, face count, audio anomaly signals with Cheating Suspicion Score"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Tab-switch events are counted using the Page Visibility API",
+        "A small monitoring status bar is shown during the interview (non-intrusive)",
+        "Cheating Suspicion Score is computed as Low / Moderate / High based on defined thresholds",
+        "All behavioral observations are stored in the final report",
+        "Language in the report is objective and non-accusatory"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a structured Final Performance Report screen displayed after the interview ends. The report must include: Interview Summary (domain, mode, difficulty reached, company style), Technical Score Breakdown table (Conceptual Understanding, Problem Solving, Depth, Coding Quality — each 0–10), Communication Score table (Clarity, Confidence, Structure, Technical Vocabulary — each 0–10), Behavioral & Presence Analysis (focus level, cheating suspicion level, tab switch count), Strengths (bullet list), Areas of Improvement (bullet list), Recommended Topics to Revise (personalized list), and a 2–4 Week Improvement Roadmap. Save the completed report to the Motoko backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Structured final performance report with score breakdown, strengths, improvement areas, recommended topics, and 2–4 week roadmap",
+          "Deep answer evaluation scoring Technical (conceptual, correctness, depth, practical, problem-solving) and Communication (clarity, confidence, structure, vocabulary)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All report sections listed are present and populated",
+        "Score tables render with numeric values out of 10",
+        "Strengths and improvements are shown as distinct bullet lists",
+        "The 2–4 week roadmap is broken into weekly milestones",
+        "The report is saved to the backend and retrievable from session history",
+        "A 'Download / Print' option is available for the report"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build a Session History dashboard where candidates can view all their past interview sessions. Each entry should show: domain, mode, date, overall score summary, and a link to view the full report. Retrieve data from the Motoko backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Motoko canister on ICP for storing interview sessions, Q&A history, and result reports"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All past sessions are listed in reverse chronological order",
+        "Each row shows domain, mode, date, and a summary score",
+        "Clicking a session opens its full performance report",
+        "The dashboard fetches data from the backend canister"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Apply a sharp, professional dark-theme visual design inspired by enterprise developer tooling and technical assessment platforms. Use a dark navy/charcoal base with high-contrast accent colors (e.g., electric teal or amber), monospace-friendly typography for code blocks, clean card-based layouts for questions and reports, and subtle progress indicators throughout the interview flow. Maintain this theme consistently across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark background (navy or charcoal) is used globally",
+        "A single accent color is applied consistently to CTAs, highlights, and active states",
+        "Code editor and coding questions use monospace font",
+        "Score tables and report cards have clear visual hierarchy",
+        "All screens share the same design language"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not integrate external LLM APIs (OpenAI, Anthropic, etc.) — all question generation and evaluation logic must be implemented client-side or via deterministic Motoko logic",
+    "Do not use external authentication — Internet Identity is the only supported auth mechanism if login is added",
+    "All data persistence must go through the Motoko canister on ICP; no external databases",
+    "Cheating detection must rely only on browser APIs (Page Visibility, etc.) — no camera/microphone access required",
+    "Immutable frontend paths (hooks, ui components) must not be modified"
+  ],
+  "nonGoals": [
+    "Real-time video proctoring or camera-based facial recognition",
+    "Live code execution or compiler integration",
+    "Email notifications or SMS alerts",
+    "Third-party job board integrations",
+    "Multi-user / recruiter-side dashboards",
+    "Mobile app version"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dark professional hero banner for an AI interview platform — abstract circuit/neural network pattern with deep navy background and teal accent glow (hero-banner.dim_1200x400.png)",
+      "Minimalist AI interviewer avatar illustration — geometric humanoid figure with circuit-style face on dark background (interviewer-avatar.dim_256x256.png)",
+      "App logo mark — abstract stylized 'IA' monogram with teal accent on dark background (logo-mark.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

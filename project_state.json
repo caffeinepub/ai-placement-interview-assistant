@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "AI-Powered Technical Placement Interview Assistant — a full-stack web app that conducts realistic mock interviews across multiple domains (DSA, Web Dev, AI/ML, Cloud, Cybersecurity, DevOps, etc.) with adaptive questioning, resume-based question generation, deep answer evaluation, communication analysis, cheating detection, and structured performance reports. Built with React + TypeScript frontend and Motoko canister on ICP for session/result storage.",
+  "architectural_notes": [
+    "Frontend: React + TypeScript with interactive interview UI, domain/mode selection, real-time Q&A flow, and scoring dashboard",
+    "Backend/AI: LLM integration (e.g., OpenAI API) for adaptive question generation and deep answer evaluation",
+    "ICP/Motoko canister: persistent storage of interview sessions, candidate results, and performance reports on-chain",
+    "Cheating detection module: browser-level tab-switch events + optional webcam/face-detection API integration",
+    "Resume parsing: client-side or serverless parsing of uploaded PDF/DOCX to extract skills, projects, experience"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Dark professional hero banner for an AI interview platform — abstract circuit/neural network pattern with deep navy background and teal accent glow (hero-banner.dim_1200x400.png)\n- Minimalist AI interviewer avatar illustration — geometric humanoid figure with circuit-style face on dark background (interviewer-avatar.dim_256x256.png)\n- App logo mark — abstract stylized 'IA' monogram with teal accent on dark background (logo-mark.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-an-onboarding-setup-screen-where-the-candidate-selects-interview-domain-dsa-web-dev-frontend-backend-fullstack-ai-ml-cloud-computing-cybersecurity-devops-database-systems-mobile-development-interview-mode-resume-based-coding-interview-behavioral-hr-and-optionally-a-company-style-google-amazon-microsoft-meta-or-none-provide-a-resume-text-paste-field-for-resume-based-mode-to-extract-skills-projects-and-experience-for-question-generation",
+      "title": "Build an onboarding/setup screen where the candidate selects: Interview Domain (DSA, Web Dev — Frontend/Backend/Fullstack, AI/ML, Cloud Computing, Cybersecurity, DevOps, Database Systems, Mobile Development), Interview Mode (Resume-Based, Coding Interview, Behavioral/HR), and optionally a Company Style (Google, Amazon, Microsoft, Meta, or None). Provide a resume text-paste field for Resume-Based mode to extract skills, projects, and experience for question generation.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-adaptive-interview-q-a-flow-screen-display-one-question-at-a-time-with-a-text-area-for-the-candidate-s-answer-after-each-answer-submission-show-a-brief-acknowledgment-and-present-the-next-question-questions-must-progressively-increase-in-difficulty-the-adaptive-difficulty-engine-must-increase-difficulty-when-the-candidate-scores-well-7-10-maintain-level-on-average-performance-4-7-10-and-simplify-probe-fundamentals-on-poor-performance-4-10-support-follow-up-questions-to-test-depth-do-not-reveal-evaluation-criteria-scores-or-hints-during-the-interview-unless-the-candidate-explicitly-requests-a-hint",
+      "title": "Implement an adaptive interview Q&A flow screen. Display one question at a time with a text area for the candidate's answer. After each answer submission, show a brief acknowledgment and present the next question. Questions must progressively increase in difficulty. The adaptive difficulty engine must: increase difficulty when the candidate scores well (>7/10), maintain level on average performance (4–7/10), and simplify/probe fundamentals on poor performance (<4/10). Support follow-up questions to test depth. Do not reveal evaluation criteria, scores, or hints during the interview unless the candidate explicitly requests a hint.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coding-interview-sub-mode-within-the-q-a-flow-when-the-selected-mode-is-coding-interview-display-coding-problems-with-a-full-problem-statement-input-output-examples-constraints-and-expected-time-space-complexity-hints-shown-after-submission-provide-a-multi-line-code-editor-plain-textarea-is-acceptable-for-the-candidate-to-write-their-solution-evaluate-the-submitted-code-response-for-correctness-optimization-approach-edge-case-handling-code-readability-and-explanation-quality",
+      "title": "Implement a coding interview sub-mode within the Q&A flow. When the selected mode is 'Coding Interview', display coding problems with: a full problem statement, input/output examples, constraints, and expected time/space complexity hints (shown after submission). Provide a multi-line code editor (plain textarea is acceptable) for the candidate to write their solution. Evaluate the submitted code response for: correctness, optimization approach, edge case handling, code readability, and explanation quality.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-passive-behavioral-cheating-monitoring-panel-visible-during-the-interview-track-and-display-tab-switch-count-using-browser-visibility-api-time-elapsed-and-a-basic-focus-score-simulate-or-accept-inputs-for-eye-movement-anomalies-and-face-detection-count-as-manual-flags-or-mock-signals-compute-a-cheating-suspicion-score-low-moderate-high-based-on-tab-switches-3-moderate-6-high-and-other-anomaly-signals-store-all-behavioral-observations-in-the-session-report-display-observations-factually-and-neutrally-never-accuse-directly",
+      "title": "Implement a passive behavioral/cheating monitoring panel visible during the interview. Track and display: tab-switch count (using browser visibility API), time elapsed, and a basic focus score. Simulate or accept inputs for eye-movement anomalies and face detection count as manual flags or mock signals. Compute a Cheating Suspicion Score (Low / Moderate / High) based on tab switches (>3 = Moderate, >6 = High) and other anomaly signals. Store all behavioral observations in the session report. Display observations factually and neutrally — never accuse directly.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-structured-final-performance-report-screen-displayed-after-the-interview-ends-the-report-must-include-interview-summary-domain-mode-difficulty-reached-company-style-technical-score-breakdown-table-conceptual-understanding-problem-solving-depth-coding-quality-each-0-10-communication-score-table-clarity-confidence-structure-technical-vocabulary-each-0-10-behavioral-presence-analysis-focus-level-cheating-suspicion-level-tab-switch-count-strengths-bullet-list-areas-of-improvement-bullet-list-recommended-topics-to-revise-personalized-list-and-a-2-4-week-improvement-roadmap-save-the-completed-report-to-the-motoko-backend",
+      "title": "Build a structured Final Performance Report screen displayed after the interview ends. The report must include: Interview Summary (domain, mode, difficulty reached, company style), Technical Score Breakdown table (Conceptual Understanding, Problem Solving, Depth, Coding Quality — each 0–10), Communication Score table (Clarity, Confidence, Structure, Technical Vocabulary — each 0–10), Behavioral & Presence Analysis (focus level, cheating suspicion level, tab switch count), Strengths (bullet list), Areas of Improvement (bullet list), Recommended Topics to Revise (personalized list), and a 2–4 Week Improvement Roadmap. Save the completed report to the Motoko backend.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-session-history-dashboard-where-candidates-can-view-all-their-past-interview-sessions-each-entry-should-show-domain-mode-date-overall-score-summary-and-a-link-to-view-the-full-report-retrieve-data-from-the-motoko-backend",
+      "title": "Build a Session History dashboard where candidates can view all their past interview sessions. Each entry should show: domain, mode, date, overall score summary, and a link to view the full report. Retrieve data from the Motoko backend.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-sharp-professional-dark-theme-visual-design-inspired-by-enterprise-developer-tooling-and-technical-assessment-platforms-use-a-dark-navy-charcoal-base-with-high-contrast-accent-colors-e-g-electric-teal-or-amber-monospace-friendly-typography-for-code-blocks-clean-card-based-layouts-for-questions-and-reports-and-subtle-progress-indicators-throughout-the-interview-flow-maintain-this-theme-consistently-across-all-screens",
+      "title": "Apply a sharp, professional dark-theme visual design inspired by enterprise developer tooling and technical assessment platforms. Use a dark navy/charcoal base with high-contrast accent colors (e.g., electric teal or amber), monospace-friendly typography for code blocks, clean card-based layouts for questions and reports, and subtle progress indicators throughout the interview flow. Maintain this theme consistently across all screens.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Domain-specific technical interview support (DSA, Web Dev, AI/ML, Cloud, Cybersecurity, DevOps, DB, Mobile)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Multiple interview modes: Resume-Based, Coding Interview, Behavioral/HR",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Adaptive difficulty engine — adjusts question difficulty based on candidate performance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Resume upload and parsing to generate project/skill-specific deep questions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Deep answer evaluation scoring Technical (conceptual, correctness, depth, practical, problem-solving) and Communication (clarity, confidence, structure, vocabulary)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Coding interview mode with problem statements, constraints, complexity evaluation, and code quality scoring",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Facial/behavioral cheating detection using eye movement, tab switching, face count, audio anomaly signals with Cheating Suspicion Score",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Structured final performance report with score breakdown, strengths, improvement areas, recommended topics, and 2–4 week roadmap",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Company-specific interview mode (Google, Amazon, Microsoft, Meta style)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Motoko canister on ICP for storing interview sessions, Q&A history, and result reports",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create a Motoko backend actor that stores and manages interview sessions, including: session metadata (domain, mode, difficulty, company style, timestamp), Q&A history (question text, candidate answer, per-question scores), and final performance reports (technical scores, communication scores, cheating suspicion level, strengths, improvement areas, recommended topics, improvement roadmap). Expose query and update functions for creating sessions, appending Q&A entries, saving reports, and retrieving session history by candidate.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "AI Placement Interview Assistant",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

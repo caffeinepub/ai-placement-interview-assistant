@@ -1,0 +1,151 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-an-onboarding-setup-screen-where-the-candidate-selects-interview-domain-dsa-web-dev-frontend-backend-fullstack-ai-ml-cloud-computing-cybersecurity-devops-database-systems-mobile-development-interview-mode-resume-based-coding-interview-behavioral-hr-and-optionally-a-company-style-google-amazon-microsoft-meta-or-none-provide-a-resume-text-paste-field-for-resume-based-mode-to-extract-skills-projects-and-experience-for-question-generation",
+      "featureTitle": "Build an onboarding/setup screen where the candidate selects: Interview Domain (DSA, Web Dev — Frontend/Backend/Fullstack, AI/ML, Cloud Computing, Cybersecurity, DevOps, Database Systems, Mobile Development), Interview Mode (Resume-Based, Coding Interview, Behavioral/HR), and optionally a Company Style (Google, Amazon, Microsoft, Meta, or None). Provide a resume text-paste field for Resume-Based mode to extract skills, projects, and experience for question generation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/InterviewSetup.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-adaptive-interview-q-a-flow-screen-display-one-question-at-a-time-with-a-text-area-for-the-candidate-s-answer-after-each-answer-submission-show-a-brief-acknowledgment-and-present-the-next-question-questions-must-progressively-increase-in-difficulty-the-adaptive-difficulty-engine-must-increase-difficulty-when-the-candidate-scores-well-7-10-maintain-level-on-average-performance-4-7-10-and-simplify-probe-fundamentals-on-poor-performance-4-10-support-follow-up-questions-to-test-depth-do-not-reveal-evaluation-criteria-scores-or-hints-during-the-interview-unless-the-candidate-explicitly-requests-a-hint",
+      "featureTitle": "Implement an adaptive interview Q&A flow screen. Display one question at a time with a text area for the candidate's answer. After each answer submission, show a brief acknowledgment and present the next question. Questions must progressively increase in difficulty. The adaptive difficulty engine must: increase difficulty when the candidate scores well (>7/10), maintain level on average performance (4–7/10), and simplify/probe fundamentals on poor performance (<4/10). Support follow-up questions to test depth. Do not reveal evaluation criteria, scores, or hints during the interview unless the candidate explicitly requests a hint.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useInterviewFlow.ts",
+        "frontend/src/pages/InterviewSession.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-coding-interview-sub-mode-within-the-q-a-flow-when-the-selected-mode-is-coding-interview-display-coding-problems-with-a-full-problem-statement-input-output-examples-constraints-and-expected-time-space-complexity-hints-shown-after-submission-provide-a-multi-line-code-editor-plain-textarea-is-acceptable-for-the-candidate-to-write-their-solution-evaluate-the-submitted-code-response-for-correctness-optimization-approach-edge-case-handling-code-readability-and-explanation-quality",
+      "featureTitle": "Implement a coding interview sub-mode within the Q&A flow. When the selected mode is 'Coding Interview', display coding problems with: a full problem statement, input/output examples, constraints, and expected time/space complexity hints (shown after submission). Provide a multi-line code editor (plain textarea is acceptable) for the candidate to write their solution. Evaluate the submitted code response for: correctness, optimization approach, edge case handling, code readability, and explanation quality.",
+      "files": [
+        "frontend/src/components/CodingProblemView.tsx",
+        "frontend/src/pages/InterviewSession.tsx",
+        "frontend/src/utils/codingEvaluator.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-passive-behavioral-cheating-monitoring-panel-visible-during-the-interview-track-and-display-tab-switch-count-using-browser-visibility-api-time-elapsed-and-a-basic-focus-score-simulate-or-accept-inputs-for-eye-movement-anomalies-and-face-detection-count-as-manual-flags-or-mock-signals-compute-a-cheating-suspicion-score-low-moderate-high-based-on-tab-switches-3-moderate-6-high-and-other-anomaly-signals-store-all-behavioral-observations-in-the-session-report-display-observations-factually-and-neutrally-never-accuse-directly",
+      "featureTitle": "Implement a passive behavioral/cheating monitoring panel visible during the interview. Track and display: tab-switch count (using browser visibility API), time elapsed, and a basic focus score. Simulate or accept inputs for eye-movement anomalies and face detection count as manual flags or mock signals. Compute a Cheating Suspicion Score (Low / Moderate / High) based on tab switches (>3 = Moderate, >6 = High) and other anomaly signals. Store all behavioral observations in the session report. Display observations factually and neutrally — never accuse directly.",
+      "files": [
+        "frontend/src/components/BehavioralMonitor.tsx",
+        "frontend/src/hooks/useBehavioralTracking.ts",
+        "frontend/src/pages/InterviewSession.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-structured-final-performance-report-screen-displayed-after-the-interview-ends-the-report-must-include-interview-summary-domain-mode-difficulty-reached-company-style-technical-score-breakdown-table-conceptual-understanding-problem-solving-depth-coding-quality-each-0-10-communication-score-table-clarity-confidence-structure-technical-vocabulary-each-0-10-behavioral-presence-analysis-focus-level-cheating-suspicion-level-tab-switch-count-strengths-bullet-list-areas-of-improvement-bullet-list-recommended-topics-to-revise-personalized-list-and-a-2-4-week-improvement-roadmap-save-the-completed-report-to-the-motoko-backend",
+      "featureTitle": "Build a structured Final Performance Report screen displayed after the interview ends. The report must include: Interview Summary (domain, mode, difficulty reached, company style), Technical Score Breakdown table (Conceptual Understanding, Problem Solving, Depth, Coding Quality — each 0–10), Communication Score table (Clarity, Confidence, Structure, Technical Vocabulary — each 0–10), Behavioral & Presence Analysis (focus level, cheating suspicion level, tab switch count), Strengths (bullet list), Areas of Improvement (bullet list), Recommended Topics to Revise (personalized list), and a 2–4 Week Improvement Roadmap. Save the completed report to the Motoko backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/usePerformanceReportGenerator.ts",
+        "frontend/src/pages/PerformanceReport.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-session-history-dashboard-where-candidates-can-view-all-their-past-interview-sessions-each-entry-should-show-domain-mode-date-overall-score-summary-and-a-link-to-view-the-full-report-retrieve-data-from-the-motoko-backend",
+      "featureTitle": "Build a Session History dashboard where candidates can view all their past interview sessions. Each entry should show: domain, mode, date, overall score summary, and a link to view the full report. Retrieve data from the Motoko backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/SessionHistory.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-sharp-professional-dark-theme-visual-design-inspired-by-enterprise-developer-tooling-and-technical-assessment-platforms-use-a-dark-navy-charcoal-base-with-high-contrast-accent-colors-e-g-electric-teal-or-amber-monospace-friendly-typography-for-code-blocks-clean-card-based-layouts-for-questions-and-reports-and-subtle-progress-indicators-throughout-the-interview-flow-maintain-this-theme-consistently-across-all-screens",
+      "featureTitle": "Apply a sharp, professional dark-theme visual design inspired by enterprise developer tooling and technical assessment platforms. Use a dark navy/charcoal base with high-contrast accent colors (e.g., electric teal or amber), monospace-friendly typography for code blocks, clean card-based layouts for questions and reports, and subtle progress indicators throughout the interview flow. Maintain this theme consistently across all screens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

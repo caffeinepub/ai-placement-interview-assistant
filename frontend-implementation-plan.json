@@ -1,0 +1,205 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "AI-Powered Technical Placement Interview Assistant - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build onboarding/setup screen for interview configuration with domain, mode, company style selection and optional resume text-paste field",
+      "acceptanceCriteria": [
+        "All 8 technical domains are selectable",
+        "All 3 interview modes are selectable",
+        "Company style selector (Google, Amazon, Microsoft, Meta, None) is available",
+        "Resume text-paste field appears when Resume-Based mode is selected",
+        "User cannot proceed without selecting domain and mode",
+        "Selections are passed to the interview session on start"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/InterviewSetup.tsx",
+          "operation": "create",
+          "description": "Create the interview setup page with domain selector (DSA, Web Dev — Frontend/Backend/Fullstack, AI/ML, Cloud Computing, Cybersecurity, DevOps, Database Systems, Mobile Development), mode selector (Resume-Based, Coding Interview, Behavioral/HR), company style selector (Google, Amazon, Microsoft, Meta, None), and conditional resume text-paste field. Use shadcn/ui Select and Textarea components. Validate that domain and mode are selected before allowing navigation to interview flow. Store selections in React state and pass to session creation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /interview-setup and wire the InterviewSetup page into the React Router configuration. Ensure navigation flows from home/login to setup to interview."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement adaptive interview Q&A flow screen with progressive difficulty, one-question-at-a-time display, and optional hint request capability",
+      "acceptanceCriteria": [
+        "Questions are displayed one at a time with a text area for answers",
+        "Submitting an answer advances to the next question",
+        "Difficulty level indicator is visible (Easy / Medium / Hard)",
+        "A 'Request Hint' button is available but hints are not shown proactively",
+        "The interview ends after a configurable number of questions (e.g., 8–12) or when the candidate clicks 'End Interview'",
+        "All Q&A pairs are saved to the backend session in real time"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/InterviewSession.tsx",
+          "operation": "create",
+          "description": "Create the main interview session page with single-question display, answer textarea (shadcn/ui Textarea), submit button, difficulty indicator badge (Easy/Medium/Hard), optional 'Request Hint' button, and 'End Interview' button. Implement client-side adaptive difficulty logic: increase difficulty on score >7/10, maintain on 4–7/10, simplify on <4/10. Generate follow-up questions to test depth. Call backend appendQnaEntry after each submission. Track question count and end after 8–12 questions or user-initiated end. Use the authorization component to verify the user is authenticated before accessing."
+        },
+        {
+          "path": "frontend/src/hooks/useInterviewFlow.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage interview flow state: current question, difficulty level, question count, Q&A history, adaptive difficulty calculation (score-based threshold logic), question generation logic (domain-aware, deterministic), and backend submission via appendQnaEntry. Return question object, submitAnswer handler, requestHint handler, and endInterview handler."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /interview and wire the InterviewSession page into the router. Ensure it receives setup selections (domain, mode, company style, resume text) as route state or context."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement coding interview sub-mode with problem statement display, code editor, and code evaluation feedback",
+      "acceptanceCriteria": [
+        "Coding problems display a problem statement, constraints, and I/O examples",
+        "A code editor area is shown in coding mode",
+        "Expected complexity is revealed only after the candidate submits their answer",
+        "Coding submissions are scored on correctness, optimization, edge cases, readability, and explanation",
+        "Coding scores are stored per question in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CodingProblemView.tsx",
+          "operation": "create",
+          "description": "Create a component to display coding problems with sections for problem statement, input/output examples, constraints, and a multi-line textarea code editor. Show expected time/space complexity hints only after submission. Use shadcn/ui Card and Textarea. Emit coded answer on submit."
+        },
+        {
+          "path": "frontend/src/pages/InterviewSession.tsx",
+          "operation": "modify",
+          "description": "Conditionally render CodingProblemView when interview mode is 'Coding Interview'. Pass question data, receive code submission, evaluate using client-side scoring logic (correctness heuristic, optimization check, edge case coverage, readability score, explanation quality), and store coding-specific scores in Q&A entry before calling appendQnaEntry."
+        },
+        {
+          "path": "frontend/src/utils/codingEvaluator.ts",
+          "operation": "create",
+          "description": "Create deterministic client-side evaluation logic for coding submissions. Export functions to score correctness (pattern matching/keyword checks), optimization approach (complexity mention checks), edge case handling (boundary condition mentions), code readability (length, structure heuristics), and explanation quality (comment presence, clarity). Return numeric scores 0–10 per criterion."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement passive behavioral/cheating monitoring panel with tab-switch tracking, time elapsed, focus score, and cheating suspicion score computation",
+      "acceptanceCriteria": [
+        "Tab-switch events are counted using the Page Visibility API",
+        "A small monitoring status bar is shown during the interview (non-intrusive)",
+        "Cheating Suspicion Score is computed as Low / Moderate / High based on defined thresholds",
+        "All behavioral observations are stored in the final report",
+        "Language in the report is objective and non-accusatory"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BehavioralMonitor.tsx",
+          "operation": "create",
+          "description": "Create a small, non-intrusive status bar component displayed during interview. Use Page Visibility API to track tab switches. Display tab-switch count, elapsed time, and basic focus score. Compute Cheating Suspicion Score: Low (<3 switches), Moderate (3–6), High (>6). Store observations in React state and pass to final report on interview end. Use neutral, factual language."
+        },
+        {
+          "path": "frontend/src/pages/InterviewSession.tsx",
+          "operation": "modify",
+          "description": "Embed BehavioralMonitor component in the interview session layout. Collect behavioral observations (tab switches, time, focus score, suspicion level) and include them in the performance report data structure before saving to backend."
+        },
+        {
+          "path": "frontend/src/hooks/useBehavioralTracking.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage behavioral tracking state. Use useEffect to register Page Visibility API listeners, count tab switches, track elapsed time, compute focus score (time on page / total time), and calculate cheating suspicion level. Return tracking data object."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build structured Final Performance Report screen with interview summary, score breakdowns, behavioral analysis, strengths, improvements, recommended topics, and roadmap",
+      "acceptanceCriteria": [
+        "All report sections listed are present and populated",
+        "Score tables render with numeric values out of 10",
+        "Strengths and improvements are shown as distinct bullet lists",
+        "The 2–4 week roadmap is broken into weekly milestones",
+        "The report is saved to the backend and retrievable from session history",
+        "A 'Download / Print' option is available for the report"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PerformanceReport.tsx",
+          "operation": "create",
+          "description": "Create the performance report page displaying all sections: Interview Summary (domain, mode, difficulty reached, company style), Technical Score Breakdown table (Conceptual Understanding, Problem Solving, Depth, Coding Quality 0–10), Communication Score table (Clarity, Confidence, Structure, Technical Vocabulary 0–10), Behavioral & Presence Analysis (focus level, cheating suspicion level, tab switch count), Strengths (bullet list), Areas of Improvement (bullet list), Recommended Topics to Revise (personalized list), and 2–4 Week Improvement Roadmap (weekly milestones). Use shadcn/ui Card and Table components. Include a 'Download / Print' button that triggers window.print(). Call saveFinalReport backend function to persist the report. Verify the authorization component usage before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePerformanceReportGenerator.ts",
+          "operation": "create",
+          "description": "Create custom hook to generate structured performance report from Q&A history and behavioral data. Calculate aggregate technical scores (conceptual, problem-solving, depth, coding quality) and communication scores (clarity, confidence, structure, vocabulary) from per-question scores. Generate strengths, improvement areas, recommended topics (domain-specific), and 2–4 week roadmap (weekly format) using deterministic client-side logic. Return complete PerformanceReport object matching backend interface."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /report and wire the PerformanceReport page into the router. Ensure it can be accessed after interview completion and from session history."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Session History dashboard displaying all past interview sessions with summary and full report access",
+      "acceptanceCriteria": [
+        "All past sessions are listed in reverse chronological order",
+        "Each row shows domain, mode, date, and a summary score",
+        "Clicking a session opens its full performance report",
+        "The dashboard fetches data from the backend canister"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SessionHistory.tsx",
+          "operation": "create",
+          "description": "Create the session history dashboard page. Call backend getSessionSummaries to fetch all past sessions. Display sessions in reverse chronological order using shadcn/ui Table or Card list. Show domain, mode, date (formatted), and overallScoreSummary for each session. Make each row clickable to navigate to /report with session data. Use the authorization component to verify the user is authenticated before accessing."
+        },
+        {
+          "path": "frontend/src/hooks/useSessionHistory.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch session history using React Query. Call backend getSessionSummaries and return sessions array, loading state, and error state. Enable caching and refetching on mount."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /history and wire the SessionHistory page into the router. Include a navigation link to /history in the app header or sidebar."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply sharp, professional dark-theme visual design inspired by enterprise developer tooling with navy/charcoal base and teal/amber accents",
+      "acceptanceCriteria": [
+        "Dark background (navy or charcoal) is used globally",
+        "A single accent color is applied consistently to CTAs, highlights, and active states",
+        "Code editor and coding questions use monospace font",
+        "Score tables and report cards have clear visual hierarchy",
+        "All screens share the same design language"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to implement dark-theme design system. Set CSS variables for dark navy/charcoal base (#0a1628 or similar), electric teal accent (#14b8a6 or similar), and high-contrast text colors. Apply dark background and light text globally. Define monospace font-family variable for code blocks. Ensure all shadcn/ui components inherit the dark theme."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration to include custom dark theme colors (navy base, teal accent), custom monospace font stack, and dark-optimized color palette. Set darkMode to 'class' and define dark variants for all components. Ensure consistent design language across all screens."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a shared Layout component with dark-themed header (app logo from frontend/public/assets/generated/logo-mark.dim_128x128.png, navigation links, login button), dark background, and consistent padding/spacing. Use the generated hero-banner.dim_1200x400.png from frontend/public/assets/generated/ on the home/landing view. Include interviewer-avatar.dim_256x256.png from frontend/public/assets/generated/ in the interview session header. Wrap all pages with this Layout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to apply consistent dark-themed design across all pages. Ensure the generated images (hero-banner.dim_1200x400.png, interviewer-avatar.dim_256x256.png, logo-mark.dim_128x128.png) from frontend/public/assets/generated/ are referenced correctly in the Layout and relevant pages."
+        }
+      ]
+    }
+  ]
+}

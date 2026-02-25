@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Main app entry with TanStack Router setup, all five routes (home, setup, interview, report, history), root layout with auth/profile-setup logic, and ThemeProvider/Toaster wrappers. Removed unused `useNavigate` import.",
+  "frontend/src/pages/InterviewSession.tsx": "Full interview session page with adaptive Q&A flow, coding problem view, behavioral monitoring, hint system, and end-interview dialog; fixes the `location.state` cast by going through `unknown` first.",
+  "frontend/src/hooks/usePerformanceReportGenerator.ts": "Custom hook that deterministically generates a complete `PerformanceReport` (matching the backend type) from Q&A history and behavioral data, including scores, strengths, improvements, recommended topics, and a domain-specific 2–4 week roadmap.",
+  "frontend/src/pages/PerformanceReport.tsx": "Full performance report page with score tables, behavioral analysis, strengths/improvements, recommended topics, and roadmap; fixes the `location.state` cast by going through `unknown` first, and extracts a typed default for `behavioralData`.",
+  "frontend/src/pages/SessionHistory.tsx": "Session history dashboard that fetches all past sessions from the backend, displays them in reverse-chronological order with domain, mode, date, and score, and allows navigating to the full report for completed sessions."
+}

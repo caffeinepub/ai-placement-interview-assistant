@@ -1,0 +1,128 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T14:28:30.894Z",
+  "summary": "The diff implements most of the requested requirements with a comprehensive Motoko backend, React frontend with adaptive Q&A flow, behavioral monitoring, coding interview mode, performance reports, and session history. A few specific acceptance criteria gaps are identified, particularly around cheating detection thresholds, Resume-Based mode handling, and some minor missing items. Overall implementation is largely complete with strong coverage.",
+  "missing_requirements": [
+    {
+      "requirement": "Cheating Suspicion Score threshold mismatch: spec says >3 tab switches = Moderate, but implementation uses <=2 = Low meaning 3 switches already triggers Moderate instead of requiring 4+",
+      "reason": "The spec states '>3 = Moderate' implying 4+ switches trigger Moderate, but useBehavioralTracking.ts returns Low for <=2 and Moderate for <=6, so 3 switches incorrectly triggers Moderate.",
+      "evidence": [
+        "frontend/src/hooks/useBehavioralTracking.ts"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "All data persists across canister upgrades using stable storage",
+      "reason": "The backend/main.mo uses Map.empty and List.empty without visible stable variable declarations in the truncated diff, making upgrade persistence unconfirmed.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "The interview ends after a configurable number of questions (e.g., 8-12)",
+      "reason": "MAX_QUESTIONS is hardcoded to 10 in useInterviewFlow.ts with no configuration mechanism exposed to the user or setup screen.",
+      "evidence": [
+        "frontend/src/hooks/useInterviewFlow.ts"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Simulate or accept inputs for eye-movement anomalies and face detection count as manual flags or mock signals",
+      "reason": "The BehavioralMonitor component and useBehavioralTracking hook only track tab switches and focus score. No mock or simulated eye-movement anomaly or face detection signals are implemented.",
+      "evidence": [
+        "frontend/src/components/BehavioralMonitor.tsx",
+        "frontend/src/hooks/useBehavioralTracking.ts"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "A Download / Print option is available for the report",
+      "reason": "The PerformanceReport page imports a Printer icon and index.css has print media rules, but the truncated diff does not confirm a working print/download button is rendered in the report UI.",
+      "evidence": [
+        "frontend/src/pages/PerformanceReport.tsx",
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "All 3 interview modes are selectable: Resume-Based, Coding Interview, Behavioral/HR",
+      "reason": "InterviewSetup.tsx defines 4 modes including an extra Technical Q&A mode not in the spec. The spec lists exactly 3 modes.",
+      "evidence": [
+        "frontend/src/pages/InterviewSetup.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "A Technical Q&A interview mode was added as a 4th mode option beyond the 3 specified",
+      "reason": "The spec defines exactly 3 interview modes (Resume-Based, Coding Interview, Behavioral/HR). The implementation adds a separate Technical Q&A mode not present in requirements.",
+      "evidence": [
+        "frontend/src/pages/InterviewSetup.tsx"
+      ]
+    },
+    {
+      "description": "Profile setup modal requiring user to enter their name before using the app",
+      "reason": "The spec does not mention a user profile or name entry step. A ProfileSetupModal with name collection was added beyond what was requested.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "UserProfile type and associated getCallerUserProfile and saveCallerUserProfile backend functions",
+      "reason": "REQ-1 only requests session management, Q&A history, and performance reports. No user profile management was requested in the spec.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "getSessionSummaries and getAllReports additional backend query functions",
+      "reason": "REQ-1 specifies creating sessions, appending Q&A, saving reports, and retrieving session history by candidate. These extra summary and all-reports endpoints go beyond the spec.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Starting difficulty selector on the interview setup screen",
+      "reason": "REQ-2 does not mention a starting difficulty selector. Difficulty is supposed to be adaptive per REQ-3, not pre-selected by the user at setup.",
+      "evidence": [
+        "frontend/src/pages/InterviewSetup.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BehavioralMonitor.tsx",
+    "frontend/src/components/CodingProblemView.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useBehavioralTracking.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useInterviewFlow.ts",
+    "frontend/src/hooks/usePerformanceReportGenerator.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/InterviewSession.tsx",
+    "frontend/src/pages/InterviewSetup.tsx",
+    "frontend/src/pages/PerformanceReport.tsx",
+    "frontend/src/pages/SessionHistory.tsx",
+    "frontend/src/utils/answerEvaluator.ts",
+    "frontend/src/utils/codingEvaluator.ts",
+    "frontend/src/utils/questionBank.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

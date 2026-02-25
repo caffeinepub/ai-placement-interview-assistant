@@ -1,0 +1,16 @@
+# Specification
+
+## Summary
+**Goal:** Build InterviewAce, an AI-powered technical placement interview assistant running on ICP with a Motoko backend and a dark-themed React frontend.
+
+**Planned changes:**
+- **Motoko Backend:** Actor storing interview sessions (domain, mode, difficulty, company style, timestamp), Q&A history (question, answer, per-question scores), and final performance reports (technical/communication scores, cheating suspicion level, strengths, improvements, roadmap). Expose create/append/save/retrieve functions with stable storage for upgrade persistence.
+- **Onboarding Screen:** Select Interview Domain (DSA, Web Dev Frontend/Backend/Fullstack, AI/ML, Cloud Computing, Cybersecurity, DevOps, Database Systems, Mobile Development), Interview Mode (Resume-Based, Coding Interview, Behavioral/HR), optional Company Style (Google, Amazon, Microsoft, Meta, None). Resume text-paste field appears for Resume-Based mode. Validation requires domain and mode before starting.
+- **Adaptive Q&A Flow:** One question at a time with text area for answers. Difficulty adapts based on score: increase on >7/10, maintain on 4–7/10, simplify on <4/10. Difficulty indicator (Easy/Medium/Hard) shown. Follow-up questions supported. Hint available only on explicit request. Interview ends after 8–12 questions or manual end. Q&A pairs saved to backend in real time.
+- **Coding Interview Sub-mode:** When mode is Coding Interview, show problem statement, I/O examples, constraints. Code editor (multi-line textarea with monospace font). Expected complexity revealed only after submission. Submissions scored on correctness, optimization, edge cases, readability, and explanation.
+- **Behavioral Monitoring Panel:** Non-intrusive status bar tracking tab-switch count (Page Visibility API), time elapsed, and focus score. Cheating Suspicion Score computed as Low/Moderate (>3 switches)/High (>6 switches). Observations stored in report using objective, non-accusatory language.
+- **Final Performance Report Screen:** Sections include interview summary, technical score breakdown table (Conceptual Understanding, Problem Solving, Depth, Coding Quality — 0–10 each), communication score table (Clarity, Confidence, Structure, Technical Vocabulary — 0–10 each), behavioral/presence analysis, strengths bullets, improvement areas bullets, recommended topics list, and a 2–4 week weekly milestone roadmap. Report saved to backend. Download/Print option provided.
+- **Session History Dashboard:** Lists all past sessions in reverse chronological order showing domain, mode, date, and summary score. Clicking a session opens its full performance report. Data fetched from Motoko canister.
+- **Dark Theme Design:** Dark navy/charcoal global background, electric teal accent color for CTAs and active states, monospace font for code blocks, card-based layouts for questions and reports, progress indicators throughout interview flow.
+
+**User-visible outcome:** Candidates can configure and run domain-specific mock technical interviews with adaptive difficulty, receive real-time behavioral monitoring, and view a detailed scored performance report with a personalized improvement roadmap — with all session history persisted on ICP.
